@@ -31,6 +31,24 @@ Deno.serve(async(req)=>{
   const entryDel=path.match(/^\/entries\/([0-9a-f-]{36})$/i);if(req.method==='DELETE'&&entryDel){const {error}=await db.from('activity_records').delete().eq('id',entryDel[1]).eq('user_id',user.id);if(error)throw error;return new Response(null,{status:204,headers:cors});}
   if(req.method==='GET'&&path==='/prayer/today'){const city=url.searchParams.get('city')||'Toshkent';const safeCity=encodeURIComponent(city);const resp=await fetch(`https://islomapi.uz/api/present/day?region=${safeCity}`,{headers:{accept:'application/json'}});if(!resp.ok)throw new Error('Namoz vaqtlari manbasiga ulanib bo‘lmadi');const data=await resp.json();return json({source:'islom.uz calendar via islomapi.uz',city,data});}
   if(req.method==='POST'&&path==='/reminders'){const body=await req.json();const fireAt=new Date(body.fire_at);if(!body.title||!body.message||!Number.isFinite(fireAt.getTime())||fireAt.getTime()<Date.now()-60000)return json({error:'title, message and future fire_at required'},400);const {data,error}=await db.from('reminder_jobs').insert({user_id:user.id,title:String(body.title).slice(0,160),message:String(body.message).slice(0,1000),fire_at:fireAt.toISOString()}).select('*').single();if(error)throw error;return json(data,201);}
+  if(req.method==='POST'&&path==='/finance/transactions'){
+   const body=await req.json();
+   const kind=body.kind;
+   const amount=Number(String(body.amount??'').replace(/\s/g,'').replace(',','.'));
+   const category=body.category?String(body.category):null;
+   const description=String(body.description||'').slice(0,500);
+   const allowedCategories=['food','transport','education','shopping','health','entertainment','family','other'];
+   if(!['income','expense'].includes(kind)||!Number.isFinite(amount)||amount<=0||amount>9999999999999999|| (category&&!allowedCategories.includes(category)))return json({error:'invalid transaction'},400);
+   const {data,error}=await db.from('transactions').insert({user_id:user.id,kind,amount,currency:'UZS',category:kind==='expense'?(category||'other'):null,description,occurred_on:tashkentDate(),source:'manual'}).select('id,kind,amount,category,description,occurred_on').single();
+   if(error)throw error;
+   return json(data,201);
+  }
+  const txDel=path.match(/^\/finance\/transactions\/([0-9a-f-]{36})$/i);
+  if(req.method==='DELETE'&&txDel){
+   const {error}=await db.from('transactions').update({deleted_at:new Date().toISOString()}).eq('id',txDel[1]).eq('user_id',user.id).is('deleted_at',null);
+   if(error)throw error;
+   return new Response(null,{status:204,headers:cors});
+  }
   if(req.method==='GET'&&path==='/finance/month'){const month=url.searchParams.get('month')||tashkentDate().slice(0,7);if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'invalid month'},400);const [y,m]=month.split('-').map(Number);const start=`${month}-01`,end=new Date(Date.UTC(y,m,1)).toISOString().slice(0,10);const {data,error}=await db.from('transactions').select('*').eq('user_id',user.id).is('deleted_at',null).gte('occurred_on',start).lt('occurred_on',end).order('occurred_on',{ascending:false});if(error)throw error;const txs=data||[];const income=txs.filter((x:any)=>x.kind==='income').reduce((a:number,x:any)=>a+Number(x.amount),0);const expense=txs.filter((x:any)=>x.kind==='expense').reduce((a:number,x:any)=>a+Number(x.amount),0);return json({month,income,expense,difference:income-expense,transactions:txs});}
   if(req.method==='POST'&&path==='/nlu/parse'){const body=await req.json();const records=parseMessage(String(body.text||''),Number(body.cup_size_ml)||250);return json({records,needs_clarification:records.length===0});}
   return json({error:'not found',path},404);

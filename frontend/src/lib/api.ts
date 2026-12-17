@@ -8,3 +8,37 @@ export const saveEntries=(records:unknown[])=>request<{records:RemoteEntry[]}>('
 export const deleteEntry=(id:string)=>request<void>(`/entries/${id}`,{method:'DELETE'});
 export const getPrayerTimes=(city='Toshkent')=>request<{source:string;city:string;data:Record<string,unknown>}>(`/prayer/today?city=${encodeURIComponent(city)}`);
 export const createReminder=(title:string,message:string,fire_at:string)=>request('/reminders',{method:'POST',body:JSON.stringify({title,message,fire_at})});
+
+
+export type FinanceTransaction = {
+  id: string;
+  kind: "income" | "expense";
+  amount: number;
+  category: string | null;
+  description: string;
+  occurred_on: string;
+};
+
+export type FinanceMonth = {
+  month: string;
+  income: number;
+  expense: number;
+  difference: number;
+  transactions: FinanceTransaction[];
+};
+
+export type NewTransaction = {
+  kind: "income" | "expense";
+  amount: string;
+  category?: string;
+  description: string;
+};
+
+export const getMonth = () => request<FinanceMonth>("/finance/month");
+export const addTx = (transaction: NewTransaction) =>
+  request<FinanceTransaction>("/finance/transactions", {
+    method: "POST",
+    body: JSON.stringify(transaction),
+  });
+export const deleteTx = (id: string) =>
+  request<void>(`/finance/transactions/${encodeURIComponent(id)}`, { method: "DELETE" });
