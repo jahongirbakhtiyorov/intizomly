@@ -1,0 +1,43 @@
+{
+ "app": {
+  "name": "Intizomly"
+ },
+ "nav": {
+  "home": "Bosh sahifa",
+  "finance": "Moliya"
+ },
+ "status": {
+  "loading": "Yuklanmoqda...",
+  "hello": "Salom, {{name}}!",
+  "homeHint": "Botga xarajat yoki daromadni oddiy yozing, masalan: «35 ming ovqatga ishlatdim». U shu yerda Moliya bo'limida ko'rinadi.",
+  "authFailed": "Kirish amalga oshmadi (kod: {{code}}). Botdan qayta oching.",
+  "openInTelegram": "Bu ilovani Telegram botingiz orqali oching."
+ },
+ "finance": {
+  "title": "Moliya",
+  "add": "Qo'shish",
+  "income": "Daromad",
+  "expense": "Xarajat",
+  "difference": "Oy farqi (daromad − xarajat)",
+  "amount": "Summa (UZS)",
+  "note": "Izoh (ixtiyoriy)",
+  "save": "Saqlash",
+  "transactions": "Bu oydagi yozuvlar",
+  "empty": "Bu oyda hali yozuv yo'q. Botga yozing yoki «Qo'shish» ni bosing.",
+  "delete": "O'chirish",
+  "confirmDelete": "Bu yozuvni o'chirasizmi?",
+  "badAmount": "Summani to'g'ri kiriting (0 dan katta).",
+  "saveFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+  "loadFailed": "Ma'lumotlarni yuklab bo'lmadi. Ilovani qayta oching.",
+  "cat": {
+   "food": "Ovqat",
+   "transport": "Transport",
+   "education": "Ta'lim",
+   "shopping": "Xarid",
+   "health": "Salomatlik",
+   "entertainment": "Ko'ngilochar",
+   "family": "Oila",
+   "other": "Boshqa"
+  }
+ }
+}

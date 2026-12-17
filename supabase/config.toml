@@ -1,0 +1,10 @@
+project_id = "intizomly"
+
+[functions.api]
+verify_jwt = false
+
+[functions.telegram-webhook]
+verify_jwt = false
+
+[functions.reminder-worker]
+verify_jwt = false

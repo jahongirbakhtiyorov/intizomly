@@ -1,0 +1,16 @@
+/* From master prompt section 4. Dark mode is a designed palette, not an inversion. */
+:root {
+  --paper: #f4f6fc; --surface: #ffffff; --surface-2: #edf1ff; --ink: #172344; --ink-muted: #8791a7;
+  --navy: #14234b; --accent: #536dfe; --accent-soft: #edf1ff; --success: #22b573; --warning: #f5b942;
+  --danger: #ef6262; --line: #e3e8f6;
+  --shadow-card: 0 1px 2px rgba(20, 35, 75, 0.04), 0 8px 24px rgba(20, 35, 75, 0.06);
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-theme="dark"] {
+  --paper: #0e1530; --surface: #172041; --surface-2: #1f2a55; --ink: #eaf0ff; --ink-muted: #8f9bbf;
+  --navy: #0a1022; --accent: #7a8fff; --accent-soft: #1f2a55; --success: #34c98a; --warning: #f5b942;
+  --danger: #f27676; --line: #263262;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }

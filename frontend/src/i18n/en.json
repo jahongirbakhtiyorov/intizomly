@@ -1,0 +1,43 @@
+{
+ "app": {
+  "name": "Intizomly"
+ },
+ "nav": {
+  "home": "Home",
+  "finance": "Finance"
+ },
+ "status": {
+  "loading": "Loading...",
+  "hello": "Hello, {{name}}!",
+  "homeHint": "Send the bot an expense or income in plain words, e.g. “35 ming ovqatga ishlatdim”. It shows up here under Finance.",
+  "authFailed": "Sign-in failed (code: {{code}}). Reopen from the bot.",
+  "openInTelegram": "Open this app from your Telegram bot."
+ },
+ "finance": {
+  "title": "Finance",
+  "add": "Add",
+  "income": "Income",
+  "expense": "Expenses",
+  "difference": "Month difference (income − expenses)",
+  "amount": "Amount (UZS)",
+  "note": "Note (optional)",
+  "save": "Save",
+  "transactions": "This month",
+  "empty": "No entries this month yet. Message the bot or tap Add.",
+  "delete": "Delete",
+  "confirmDelete": "Delete this entry?",
+  "badAmount": "Enter a valid amount (greater than 0).",
+  "saveFailed": "Could not save. Try again.",
+  "loadFailed": "Could not load data. Reopen the app.",
+  "cat": {
+   "food": "Food",
+   "transport": "Transport",
+   "education": "Education",
+   "shopping": "Shopping",
+   "health": "Health",
+   "entertainment": "Entertainment",
+   "family": "Family",
+   "other": "Other"
+  }
+ }
+}
